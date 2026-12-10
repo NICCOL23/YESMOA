@@ -1,0 +1,19 @@
+@font-face{font-family:"YM Pretendard";src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/public/static/woff2/Pretendard-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"YM Pretendard";src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/public/static/woff2/Pretendard-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+/* Header only: sales-site logo, typography and white bar. Existing hero artwork is untouched. */
+.site-nav.site-nav{position:relative;inset:auto;padding:0;background:#fff;border-bottom:1px solid #e7edf4;pointer-events:auto;font-family:"YM Pretendard",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#182436}
+.site-nav .nav-shell{display:grid;grid-template-columns:auto minmax(0,1fr) auto;width:100%;max-width:1440px;min-height:72px;margin:auto;padding:0 24px;gap:24px;border:0;border-radius:0;background:#fff;box-shadow:none;backdrop-filter:none}
+.site-nav .nav-brand{justify-self:start;display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:-.5px;color:#06498f;line-height:1.1}
+.site-nav .brand-mark{width:40px;height:40px;filter:none;opacity:1}
+.site-nav .brand-copy{display:block}.site-nav .brand-copy b{color:#e58b00;font-weight:700}.site-nav .brand-copy small{display:block;text-align:center;font-size:14px;line-height:1;letter-spacing:normal;margin-top:4px;color:#06498f}
+.site-nav .nav-menu{display:flex;grid-column:auto;grid-row:auto;justify-content:center;gap:12px;flex-wrap:nowrap}
+.site-nav .nav-menu a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-radius:8px;font-size:16px;font-weight:500;line-height:1.35;color:#182436;box-shadow:none;text-shadow:none}
+.site-nav .nav-menu a:hover{background:#e8f3ff;color:#0065d6}.site-nav .nav-menu a[aria-current]{background:#e8f3ff;color:#0065d6;box-shadow:none}
+.site-nav .nav-call{grid-column:auto;grid-row:auto;justify-self:end;min-height:44px;min-width:102px;padding:6px 18px;gap:0;background:#e8f3ff;color:#0065d6;border:0;border-radius:8px;box-shadow:none}
+.site-nav .nav-call-copy{align-items:center;gap:3px}.site-nav .nav-call-copy small{font-size:11px;font-weight:500;letter-spacing:0;color:#0065d6}.site-nav .nav-call-copy strong{font-size:16px;font-weight:700;letter-spacing:0;line-height:1.15}.site-nav .nav-call:hover{background:#e8f3ff;box-shadow:none}
+.site-nav a:focus-visible{outline:2px solid #0065d6;outline-offset:3px}
+.canvas.canvas{padding-top:0}
+
+@media(max-width:1000px){.site-nav .nav-shell{grid-template-columns:1fr auto;gap:0 16px;padding:12px 20px 0}.site-nav .nav-menu{grid-column:1/-1;grid-row:2;justify-content:center;gap:8px;padding:8px 0}.site-nav .nav-call{grid-column:2;grid-row:1}}
+@media(max-width:600px){.site-nav .nav-shell{padding:12px 12px 0;gap:0 8px}.site-nav .nav-brand{font-size:18px;gap:7px}.site-nav .brand-mark{width:36px;height:36px}.site-nav .brand-copy small{font-size:12px}.site-nav .nav-call{min-width:76px;padding:6px 12px;min-height:44px}.site-nav .nav-menu{width:100%;overflow-x:auto;justify-content:flex-start;gap:2px;flex-wrap:nowrap;scrollbar-width:thin}.site-nav .nav-menu a{flex-shrink:0;padding:0 10px;font-size:14px;min-height:44px}.site-nav .nav-call-copy strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.site-nav .nav-menu a{transition:none}}
