@@ -1,0 +1,6 @@
+/* Shared sales-site brand. Never target footers. */
+.ym-shared-brand{display:inline-flex!important;align-items:center;gap:8px;font-family:"YM Pretendard",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:nowrap;line-height:1.1;vertical-align:middle}
+.ym-shared-brand>img{display:block!important;flex:0 0 40px!important;width:40px!important;height:40px!important;object-fit:contain!important;filter:none!important;opacity:1!important;margin:0!important}
+.ym-shared-brand .ym-shared-wordmark{display:block!important;color:#06498f!important;font-size:20px!important;line-height:1.1!important;letter-spacing:-.5px!important;font-weight:700!important;text-align:left}
+.ym-shared-brand .ym-shared-wordmark>b{font:inherit!important;color:#e58b00!important}.ym-shared-brand .ym-shared-wordmark>small{display:block!important;text-align:center!important;font-size:14px!important;font-weight:700!important;line-height:1.1!important;letter-spacing:normal!important;margin:4px 0 0!important;color:#06498f!important}
+@media(max-width:600px){.ym-shared-brand>img{width:32px!important;height:32px!important;flex-basis:32px!important}.ym-shared-brand .ym-shared-wordmark{font-size:17px!important}.ym-shared-brand .ym-shared-wordmark>small{font-size:11px!important}}
