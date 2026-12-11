@@ -12,3 +12,7 @@
 
 /* Keep the copied card readable on the taller mobile hero. */
 @media(max-width:767px){.ym-shop-cta{width:112px!important;height:130px!important;top:12px!important;right:12px!important;padding:10px 8px!important}.ym-shop-cta strong{font-size:16px!important}.ym-shop-cta__best{font-size:18px!important}.ym-shop-cta span{font-size:11px!important}.ym-shop-cta b{font-size:22px!important}}
+
+/* Match the existing CTA design and keep the repair CTA below it with a clear gap. */
+.ym-shop-cta.ym-shop-cta--suri{top:calc(5.28% + 26.85% + 12px)!important}
+@media(max-width:767px){.ym-shop-cta.ym-shop-cta--suri{top:154px!important}}
