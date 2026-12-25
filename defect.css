@@ -6,3 +6,9 @@
 /* Close control stays at the dialog's upper-right corner. */
 .defect-fixed-top .defect-close{right:-24px;top:8px;width:46px;height:46px;font-size:32px;line-height:1;display:grid;place-items:center;z-index:10}
 @media(max-width:650px){.defect-fixed-top .defect-close{right:-4px;top:6px;width:44px;height:44px;font-size:30px}}
+/* Expanded defect price dialog. */
+.defect-fixed-top .defect-expand{position:absolute;right:34px;top:8px;z-index:10;min-height:42px;padding:8px 12px;border:1px solid #c8dada;border-radius:10px;background:#fff;color:#0e735e;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.defect-dialog.is-expanded{position:fixed;inset:0;box-sizing:border-box;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
+.defect-dialog.is-expanded .defect-shell{min-height:100%;box-sizing:border-box}
+@media(max-width:650px){.defect-fixed-top .defect-expand{right:48px;top:6px;min-height:44px;padding:6px 8px;font-size:11px}.defect-fixed-top .defect-heading{padding-top:46px}}
+@media print{.defect-expand{display:none!important}.defect-dialog.is-expanded{position:static;inset:auto;width:100%;height:auto;max-height:none;margin:0;border:0}.defect-dialog.is-expanded .defect-shell{min-height:0}}
