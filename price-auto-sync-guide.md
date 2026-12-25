@@ -1,14 +1,27 @@
-# 월드메모리 단가 동기화
+# 예스모아 매입 단가 자동 갱신
 
-예스모아의 정상 매입 단가 중 기존 기준 자료에 있는 CPU·RAM·SSD·HDD 품목만 대상으로 합니다. 불량 매입 단가와 나머지 품목은 대상에서 제외합니다. 월드메모리 상품명이 정확히 하나로 일치한 경우에만 해당 가격을 적용합니다.
+2026-12-25에 예스모아 Supabase 프로젝트에 적용했습니다.
 
-## 활성화 순서
+- 정상 매입 단가의 CPU·RAM·SSD·HDD 기준 품목 732개를 월드메모리 단가표와 대조합니다.
+- 현재 725개는 정확히 대응합니다. 서버 DDR4 메모리 7개는 원본에서 속도별로 나뉘어 있어 자동 변경 대상에서 제외했습니다.
+- 최초 실행에서 303개 단가를 실제로 변경했고 `yesmoa_price_history`에 출처를 기록했습니다.
+- Supabase Edge Function `worldmemory-price-sync`가 웹 가격표를 읽고, `yesmoa_prices_auto_sync` RPC로 한 번에 저장합니다.
+- Supabase Cron 작업 `yesmoa-worldmemory-hourly`가 매시 7분(UTC)에 실행합니다. 한국시간으로도 매시 7분입니다.
+- 인증용 토큰은 Supabase Vault `yesmoa_worldmemory_cron_token`에 보관하며 저장소에 포함하지 않습니다.
+- 가격 급등락, 품목명 대조 실패, 네트워크 장애, 데이터베이스 버전 충돌 시 해당 회차의 변경을 중단합니다.
 
-1. Supabase SQL Editor에서 `price-auto-sync.sql`을 한 번 실행합니다.
-2. 이 저장소의 GitHub Actions secrets에 `SUPABASE_SERVICE_ROLE_KEY`를 등록합니다. 이 키는 예스모아 Supabase 프로젝트의 service role 키입니다. 채팅이나 코드에 붙여넣지 마세요.
-3. 워크플로를 수동 실행해 결과와 예스모아 단가표를 확인합니다.
-4. 변경을 기본 브랜치에 병합하면 매시 7분(UTC)마다 예약 실행됩니다. GitHub Actions 예약 실행은 정확히 정각에 시작한다는 보장이 없습니다.
+## 확인
 
-품목 이름이 일치하지 않거나, 기준 자료의 95% 미만만 확인되거나, 5만 원을 넘고 동시에 50%를 넘는 급격한 변동이 있으면 그 회차는 전체 중단합니다. 웹페이지 구조가 바뀌거나 네트워크 오류가 나도 기존 가격을 유지합니다. 데이터베이스 버전 충돌이 나면 전체 거래를 취소합니다. 변경 내역은 `yesmoa_price_history`에 `source=worldmemory`로 기록합니다.
+```sql
+select jobid, jobname, schedule, active
+from cron.job where jobname = 'yesmoa-worldmemory-hourly';
 
-가격 자료의 자동 이용 및 반복 요청이 허용되는지 월드메모리 측에 확인한 뒤 활성화하세요. 이 동기화는 월드메모리 가격을 그대로 사용합니다. 예스모아 자체 매입 기준이나 할인율을 적용하려면 자동화를 켜기 전에 규칙을 수정해야 합니다.
+select count(*), max(changed_at)
+from public.yesmoa_price_history where source = 'worldmemory';
+
+select id, status_code, content, error_msg
+from net._http_response
+order by created desc limit 10;
+```
+
+`price-auto-sync.sql`은 적용된 데이터베이스 함수와 이력 컬럼의 기록용 SQL입니다. `price-auto-sync-schedule.sql`은 예약 설정을 다시 만들 때 쓰며, 이미 활성화된 예약에 중복 실행하지 마세요. Edge Function의 실행 코드는 Supabase 프로젝트에서 관리합니다. GitHub Actions로 다시 예약하면 중복 갱신되므로 사용하지 않습니다.
