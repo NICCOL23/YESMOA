@@ -1,0 +1,26 @@
+name: Sync buyback prices
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: buyback-price-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install HTML parser
+        run: npm install --no-save --no-package-lock cheerio@1.0.0
+      - name: Sync verified prices
+        env:
+          SUPABASE_URL: https://rkjifgvzmetzdnawehnt.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/sync-worldmemory-prices.mjs
