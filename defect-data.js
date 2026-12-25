@@ -732,112 +732,112 @@ window.YESMOA_DEFECT_DATA = {
       "category": "컴퓨터 스크랩",
       "name": "PC 반본체",
       "unit": "EA",
-      "price": 9500,
+      "price": null,
       "id": "defect-104"
     },
     {
       "category": "컴퓨터 스크랩",
       "name": "프린터 파손",
       "unit": "KG",
-      "price": 200,
+      "price": null,
       "id": "defect-105"
     },
     {
       "category": "노트북",
       "name": "i3 6th ~ i5,i7 4th 파손",
       "unit": "EA",
-      "price": 7000,
+      "price": null,
       "id": "defect-107"
     },
     {
       "category": "노트북",
       "name": "i3 6th 이상 양품",
       "unit": "EA",
-      "price": 10500,
+      "price": null,
       "id": "defect-108"
     },
     {
       "category": "노트북",
       "name": "i5,i7 4th 이상 양품",
       "unit": "EA",
-      "price": 14000,
+      "price": null,
       "id": "defect-109"
     },
     {
       "category": "노트북",
       "name": "i5,i7 6th 이상 양품",
       "unit": "EA",
-      "price": 18000,
+      "price": null,
       "id": "defect-110"
     },
     {
       "category": "그래픽카드",
       "name": "GT510/520",
       "unit": "EA",
-      "price": 2000,
+      "price": null,
       "id": "defect-111"
     },
     {
       "category": "그래픽카드",
       "name": "GT610/620",
       "unit": "EA",
-      "price": 2000,
+      "price": null,
       "id": "defect-112"
     },
     {
       "category": "그래픽카드",
       "name": "GT640",
       "unit": "EA",
-      "price": 4000,
+      "price": null,
       "id": "defect-113"
     },
     {
       "category": "그래픽카드",
       "name": "GT670/680",
       "unit": "EA",
-      "price": 3000,
+      "price": null,
       "id": "defect-114"
     },
     {
       "category": "그래픽카드",
       "name": "GT730",
       "unit": "EA",
-      "price": 10000,
+      "price": null,
       "id": "defect-115"
     },
     {
       "category": "그래픽카드",
       "name": "GTX430/440/960",
       "unit": "EA",
-      "price": 7000,
+      "price": null,
       "id": "defect-116"
     },
     {
       "category": "그래픽카드",
       "name": "GTX530/630/650/660",
       "unit": "EA",
-      "price": 7000,
+      "price": null,
       "id": "defect-117"
     },
     {
       "category": "그래픽카드",
       "name": "GTX640/660/680",
       "unit": "EA",
-      "price": 4000,
+      "price": null,
       "id": "defect-118"
     },
     {
       "category": "그래픽카드",
       "name": "GTX705/710/720",
       "unit": "EA",
-      "price": 9500,
+      "price": null,
       "id": "defect-119"
     },
     {
       "category": "그래픽카드",
       "name": "GTX750",
       "unit": "EA",
-      "price": 10000,
+      "price": null,
       "id": "defect-120"
     },
     {
@@ -851,14 +851,14 @@ window.YESMOA_DEFECT_DATA = {
       "category": "그래픽카드",
       "name": "GTX560/760",
       "unit": "EA",
-      "price": 3000,
+      "price": null,
       "id": "defect-122"
     },
     {
       "category": "그래픽카드",
       "name": "GTX770/780",
       "unit": "EA",
-      "price": 3000,
+      "price": null,
       "id": "defect-123"
     },
     {
@@ -886,63 +886,63 @@ window.YESMOA_DEFECT_DATA = {
       "category": "SSD / M.2",
       "name": "불량 SSD / M.2 8G·16G",
       "unit": "EA",
-      "price": 500,
+      "price": null,
       "id": "defect-127"
     },
     {
       "category": "SSD / M.2",
       "name": "불량 SSD / M.2 4TB",
       "unit": "EA",
-      "price": 200000,
+      "price": null,
       "id": "defect-128"
     },
     {
       "category": "SSD / M.2",
       "name": "저용량 SSD 60G/64G/80G",
       "unit": "EA",
-      "price": 2000,
+      "price": null,
       "id": "defect-129"
     },
     {
       "category": "SSD / M.2",
       "name": "SATA SSD 외산 120/128G",
       "unit": "EA",
-      "price": 6500,
+      "price": null,
       "id": "defect-130"
     },
     {
       "category": "SSD / M.2",
       "name": "SATA SSD 삼성 120/128G",
       "unit": "EA",
-      "price": 8000,
+      "price": null,
       "id": "defect-131"
     },
     {
       "category": "SSD / M.2",
       "name": "SATA SSD 외산 240/256G",
       "unit": "EA",
-      "price": 15000,
+      "price": null,
       "id": "defect-132"
     },
     {
       "category": "SSD / M.2",
       "name": "SATA SSD 삼성 250/256G",
       "unit": "EA",
-      "price": 25000,
+      "price": null,
       "id": "defect-133"
     },
     {
       "category": "SSD / M.2",
       "name": "SATA SSD 외산 480/512G",
       "unit": "EA",
-      "price": 35000,
+      "price": null,
       "id": "defect-134"
     },
     {
       "category": "SSD / M.2",
       "name": "SATA SSD 삼성 500/512G",
       "unit": "EA",
-      "price": 45000,
+      "price": null,
       "id": "defect-135"
     }
   ],
@@ -963,4 +963,3 @@ window.YESMOA_DEFECT_DATA = {
     ]
   }
 };
-
