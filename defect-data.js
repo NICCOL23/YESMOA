@@ -944,6 +944,13 @@ window.YESMOA_DEFECT_DATA = {
       "unit": "EA",
       "price": null,
       "id": "defect-135"
+    },
+    {
+      "category": "TV",
+      "name": "TV 32인치 이상",
+      "unit": "EA",
+      "price": null,
+      "id": "defect-tv-32-plus"
     }
   ],
   "website": "https://yesmoa.kr/",
